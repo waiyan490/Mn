@@ -1,1 +1,615 @@
-# Mn
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌅 Good Morning ခလေးလေး 🤍</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow:hidden;
+
+    font-family:Arial,"Myanmar Text",sans-serif;
+
+    background:
+    radial-gradient(circle at 50% 5%,
+    #ffdca0 0%,
+    #f5a7a7 28%,
+    #9b82c7 65%,
+    #45446f 100%);
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Sun */
+
+.sun{
+    position:fixed;
+    top:7%;
+    right:12%;
+
+    width:78px;
+    height:78px;
+
+    background:#fff1a8;
+    border-radius:50%;
+
+    box-shadow:
+    0 0 25px #fff1a8,
+    0 0 60px rgba(255,220,120,.65);
+
+    animation:sunGlow 3s infinite alternate;
+}
+
+@keyframes sunGlow{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.08);
+    }
+}
+
+/* Clouds */
+
+.cloud{
+    position:fixed;
+    font-size:38px;
+    opacity:.35;
+}
+
+.cloud1{
+    top:15%;
+    left:8%;
+}
+
+.cloud2{
+    top:30%;
+    right:8%;
+}
+
+.star{
+    position:fixed;
+    color:white;
+    opacity:.7;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:.2;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+
+.container{
+    width:94%;
+    max-width:540px;
+
+    text-align:center;
+
+    position:relative;
+    z-index:5;
+
+    padding:15px;
+}
+
+.page{
+    animation:pageIn .7s ease;
+}
+
+.hidden{
+    display:none;
+}
+
+.heart{
+    font-size:52px;
+    margin-bottom:5px;
+
+    animation:floatIcon 2.4s infinite;
+
+    filter:
+    drop-shadow(0 0 15px rgba(255,210,190,.8));
+}
+
+@keyframes floatIcon{
+
+    0%,100%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-8px) scale(1.07);
+    }
+
+}
+
+h1{
+    font-size:clamp(27px,8vw,42px);
+
+    margin:8px 0 18px;
+
+    color:#fffafc;
+
+    text-shadow:
+    0 0 10px #ffe8bd,
+    0 0 25px #e2b0ff,
+    0 0 45px #9f7bc9;
+}
+
+h2{
+    font-size:clamp(21px,7vw,31px);
+
+    color:#fff8fc;
+
+    margin:8px 0 18px;
+
+    text-shadow:
+    0 0 10px #ffe8bd,
+    0 0 22px #d1a7ff;
+}
+
+.message,
+.poem{
+
+    font-family:"Myanmar Text",Arial,sans-serif;
+
+    font-size:18px;
+
+    line-height:2;
+
+    color:#fffafd;
+
+    text-shadow:
+    0 0 8px rgba(230,210,255,.65);
+}
+
+.poem span{
+    display:block;
+    margin:5px 0;
+}
+
+.highlight{
+    color:#ffe6b8;
+    font-weight:bold;
+}
+
+button{
+
+    margin-top:17px;
+
+    padding:12px 27px;
+
+    border:0;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(135deg,
+    #e79b82,
+    #b884d1);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 0 18px rgba(240,170,150,.7),
+    0 0 35px rgba(190,130,220,.35);
+
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.94);
+}
+
+/* Floating */
+
+.floating{
+
+    position:absolute;
+
+    bottom:-60px;
+
+    pointer-events:none;
+
+    animation:floatUp linear forwards;
+
+    opacity:.8;
+
+    z-index:1;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:
+        translateY(0)
+        rotate(0);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        translateY(-115vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+@keyframes pageIn{
+
+    from{
+        opacity:0;
+        transform:
+        translateY(25px)
+        scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+
+}
+
+@media(max-width:380px){
+
+    .container{
+        padding:8px;
+    }
+
+    .heart{
+        font-size:45px;
+    }
+
+    .message,
+    .poem{
+        font-size:16px;
+        line-height:1.85;
+    }
+
+    button{
+        font-size:14px;
+        padding:10px 22px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="sun"></div>
+
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+
+<div class="star" style="top:18%;left:15%;">✦</div>
+<div class="star" style="top:27%;left:32%;">✧</div>
+<div class="star" style="top:20%;left:70%;">✦</div>
+<div class="star" style="top:40%;left:86%;">✧</div>
+<div class="star" style="top:65%;left:8%;">✦</div>
+<div class="star" style="top:72%;left:91%;">✧</div>
+
+
+<div class="container">
+
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page">
+
+<div class="heart">🌅🥺🤍</div>
+
+<h1>Good Morning ခလေးလေး 🌸</h1>
+
+<div class="message">
+
+ခလေးလေးရေ… မနက်ရောက်နေပြီနော် ☀️🤍<br><br>
+
+အိပ်မက်လေးထဲမှာ<br>
+ဘယ်လောက်ပဲကောင်းနေပါစေ<br>
+အခုတော့ ဖြည်းဖြည်းလေးနိုးတော့နော်။ 🥺🌸<br><br>
+
+နေရောင်လေးက ပြတင်းပေါက်ကနေ<br>
+ခလေးလေးကို လာနှိုးနေပြီ၊<br>
+ငှက်ကလေးတွေလည်း မနက်ခင်းသီချင်း<br>
+ဆိုနေကြပြီ။ 🐦🌅<br><br>
+
+မျက်လုံးလေးဖွင့်ပြီး<br>
+အပြုံးလေးနဲ့ နေ့သစ်ကို ကြိုလိုက်နော်။ 🤍
+
+</div>
+
+<button onclick="nextPage(2)">
+🌷 နိုးလာတော့နော်
+</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page hidden">
+
+<div class="heart">🥺☀️🌸</div>
+
+<h2>🌸 ခလေးလေး ထတော့နော်</h2>
+
+<div class="message">
+
+ခလေးလေးရေ…<br><br>
+
+အိပ်ရာလေးထဲမှာပဲ<br>
+ဆက်ပြီးခွေနေချင်မှာ သိပါတယ်။ 🤭🤍<br><br>
+
+ဒါပေမယ့် နေကလည်း ထွက်နေပြီ၊<br>
+နေ့သစ်လေးကလည်း ခလေးလေးကို စောင့်နေပြီ။ 🌅<br><br>
+
+မျက်လုံးလေးဖွင့်၊<br>
+မျက်နှာလေးသစ်ပြီး<br>
+ရေတစ်ခွက်လောက် သောက်နော်။ 🌷<br><br>
+
+မနက်စာလေးလည်း မမေ့နဲ့၊<br>
+ဗိုက်ဆာနေပြီး တစ်နေ့လုံး မနေနဲ့နော်။ 🤍<br><br>
+
+<span class="highlight">
+ခလေးလေး နိုးလာတဲ့အချိန်မှာ<br>
+ဒီနေ့ဟာ ပျော်စရာနေ့လေး ဖြစ်လာပါစေ။ 💗
+</span>
+
+</div>
+
+<button onclick="nextPage(3)">
+💗 မနက်ခင်းကဗျာ
+</button>
+
+</div>
+
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page hidden">
+
+<div class="heart">🌸☀️🥺</div>
+
+<h2>💗 ခလေးလေးနိုးဖို့ ကဗျာ</h2>
+
+<div class="poem">
+
+<span>မနက်ခင်းနေရောင်လေးက</span>
+<span>ပြတင်းပေါက်နား လာနမ်းနေပြီ။ 🌅</span>
+
+<span>ငှက်ကလေးတွေလည်း</span>
+<span>ခလေးလေးကို နှိုးဖို့ သီချင်းဆိုနေပြီ။ 🐦</span>
+
+<span>မနက်ခင်းလေပြေလေးက</span>
+<span>မျက်နှာလေးကို ဖြည်းဖြည်းလာထိနေပြီ။ 🌸</span>
+
+<span>အိပ်မက်လေးတွေ ခဏထားခဲ့ပြီး</span>
+<span>မျက်လုံးလေးဖွင့်တော့နော်။ 🤍</span>
+
+<span>ဒီနေ့ရဲ့ နေခြည်လေးအောက်မှာ</span>
+<span>ခလေးလေးရဲ့ အပြုံးလေး ပွင့်ပါစေ၊</span>
+
+<span>ခြေလှမ်းတိုင်းမှာ ကောင်းခြင်းတွေရှိပြီး</span>
+<span>နေ့ရက်တိုင်းမှာ ပျော်ရွှင်မှုတွေ ရှိပါစေ။ 🌷</span>
+
+<span>အိပ်ရာထဲက နိုးလာတဲ့အချိန်</span>
+<span>ပထမဆုံးတွေ့ရတဲ့အရာက</span>
+
+<span>အပြုံးလေးဖြစ်ပါစေ၊</span>
+<span>ပထမဆုံးခံစားရတာကလည်း</span>
+<span>စိတ်ချမ်းသာမှုလေး ဖြစ်ပါစေ။ 💗</span>
+
+</div>
+
+<button onclick="nextPage(4)">
+🙏 မနက်ခင်းဆုတောင်း
+</button>
+
+</div>
+
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="page hidden">
+
+<div class="heart">🙏🌅🤍</div>
+
+<h2>🌷 ခလေးလေးအတွက် ဆုတောင်း</h2>
+
+<div class="poem">
+
+<span>ဒီမနက်ခင်းကစပြီး</span>
+<span>ခလေးလေးရဲ့ တစ်နေ့တာ အဆင်ပြေပါစေ။ 🤍</span>
+
+<span>နိုးလာတဲ့အချိန်မှာ</span>
+<span>စိတ်လေး ကြည်လင်ပါစေ။ 🌸</span>
+
+<span>လုပ်သမျှအလုပ်တိုင်း</span>
+<span>အဆင်ပြေချောမွေ့ပါစေ။</span>
+
+<span>တွေ့ရမယ့်သူတိုင်းကလည်း</span>
+<span>ကောင်းမွန်တဲ့အပြုံးတွေနဲ့ ကြိုဆိုပါစေ။ 🌷</span>
+
+<span>စိတ်ညစ်စရာတွေ ဝေးကွာပြီး</span>
+<span>ပျော်ရွှင်စရာလေးတွေ နီးကပ်လာပါစေ။ ✨</span>
+
+<span>ပင်ပန်းလာတဲ့အချိန်တိုင်း</span>
+<span>ခဏနားနိုင်တဲ့အချိန် ရပါစေ။ 🤍</span>
+
+<span>ကျန်းမာရေးကောင်းပြီး</span>
+<span>အားအင်ပြည့်ပြည့်နဲ့ နေ့သစ်ကို ဖြတ်သန်းနိုင်ပါစေ။ 🌅</span>
+
+<span class="highlight">
+ဒီနေ့ဟာ ခလေးလေးအတွက်<br>
+အမှတ်တရကောင်းလေးတွေ ပြည့်နေတဲ့နေ့ ဖြစ်ပါစေ။ 💗
+</span>
+
+</div>
+
+<button onclick="nextPage(5)">
+💗 နောက်ဆုံး မောနင်းစာ
+</button>
+
+</div>
+
+
+<!-- PAGE 5 -->
+
+<div id="page5" class="page hidden">
+
+<div class="heart">💗🌅🌸</div>
+
+<h1>ခလေးလေးရေ… 🤍</h1>
+
+<div class="message">
+
+အခုထတော့နော် ခလေးလေး… 🥺<br><br>
+
+မနက်ခင်းလေးက လှနေပြီ၊<br>
+နေရောင်လေးကလည်း နွေးနေပြီ၊<br>
+ကိုကိုကလည်း ခလေးလေးနိုးလာမယ့်အချိန်ကို<br>
+စောင့်နေတယ်။ 🌅🤍<br><br>
+
+အိပ်ရာထဲမှာ ခဏလေးနေရတာ<br>
+ကောင်းပေမယ့် အရမ်းကြာရင်<br>
+မနက်စာလေး လွတ်သွားမယ်နော်။ 🤭🌸<br><br>
+
+ဒါကြောင့် မျက်လုံးလေးဖွင့်၊<br>
+အပြုံးလေးနဲ့ နေ့သစ်ကို ကြိုပြီး<br>
+ဒီနေ့ကို ပျော်ပျော်ရွှင်ရွှင် ဖြတ်သန်းနော်။ 💗<br><br>
+
+<b>
+Good Morning ပါ ခလေးလေး… 🌅🤍<br><br>
+
+ဒီနေ့တစ်နေ့လုံး<br>
+စိတ်ချမ်းသာပါစေ၊<br>
+အလုပ်တွေ အဆင်ပြေပါစေ၊<br>
+ပင်ပန်းမှုနည်းပြီး<br>
+အပြုံးလေးတွေများပါစေ။ 🌸<br><br>
+
+မနက်စာလေးစားဖို့ မမေ့နဲ့၊<br>
+ရေလည်းသောက်နော်၊<br>
+ကိုယ့်ကိုယ်ကိုလည်း ဂရုစိုက်ပါ။ 🥺🤍<br><br>
+
+ပြီးတော့…<br>
+
+အိပ်ရာထဲမှာ ခွေနေတဲ့<br>
+ကိုကို့ခလေးလေးက<br>
+အခုတော့ မျက်လုံးလေးဖွင့်ပြီး<br>
+မောနင်းလို့ ပြန်ပြောပေးနော်။ 🤭💗
+</b>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function createFloating(){
+
+    const item =
+        document.createElement("div");
+
+    item.className="floating";
+
+    const emojis=[
+        "☀️",
+        "🌅",
+        "🤍",
+        "💗",
+        "🌸",
+        "🌷",
+        "✨",
+        "⭐",
+        "🦋",
+        "💕"
+    ];
+
+    item.innerHTML =
+        emojis[
+            Math.floor(
+                Math.random()*emojis.length
+            )
+        ];
+
+    item.style.left =
+        Math.random()*100+"vw";
+
+    item.style.fontSize =
+        (15+Math.random()*25)+"px";
+
+    item.style.animationDuration =
+        (6+Math.random()*7)+"s";
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>{
+        item.remove();
+    },13000);
+
+}
+
+setInterval(createFloating,550);
+
+
+function nextPage(pageNumber){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(page=>{
+        page.classList.add("hidden");
+    });
+
+    const next =
+        document.getElementById(
+            "page"+pageNumber
+        );
+
+    if(next){
+        next.classList.remove("hidden");
+    }
+
+}
+
+</script>
+
+</body>
+  </html>
